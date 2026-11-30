@@ -848,12 +848,12 @@ def timeline_page(data: dict[str, pd.DataFrame]) -> None:
     year_min = int(targets["Report year"].min())
     year_max = int(targets["Report year"].max())
 
-    with st.expander("Filter disclosures", expanded=True):
+    with st.container(border=True):
+        st.markdown("#### Filter disclosures")
+        st.caption("Choose a status or category, or move the year slider, to update the results below.")
         c1, c2, c3 = st.columns([1.1, 1.1, 1])
-        statuses = c1.multiselect("Status", status_options, placeholder="All statuses")
-        categories = c2.multiselect(
-            "Category", category_options, placeholder="All categories"
-        )
+        status = c1.selectbox("Status", ["All statuses", *status_options])
+        category = c2.selectbox("Category", ["All categories", *category_options])
         years = c3.slider(
             "Report-year range",
             min_value=year_min,
@@ -864,10 +864,20 @@ def timeline_page(data: dict[str, pd.DataFrame]) -> None:
     filtered = targets[
         targets["Report year"].between(years[0], years[1], inclusive="both")
     ].copy()
-    if statuses:
-        filtered = filtered[filtered["Status"].isin(statuses)]
-    if categories:
-        filtered = filtered[filtered["Category"].isin(categories)]
+    if status != "All statuses":
+        filtered = filtered[filtered["Status"] == status]
+    if category != "All categories":
+        filtered = filtered[filtered["Category"] == category]
+
+    active_filters = [
+        value
+        for value, default in ((status, "All statuses"), (category, "All categories"))
+        if value != default
+    ]
+    if years != (year_min, year_max):
+        active_filters.append(f"{years[0]}–{years[1]}")
+    if active_filters:
+        st.caption("Showing results for: " + " · ".join(active_filters))
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Visible disclosures", f"{len(filtered):,}")
