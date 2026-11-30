@@ -9,7 +9,6 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 from data import (
-    assessment_group,
     company_theme_matrix,
     csv_bytes,
     filter_myths,
@@ -507,13 +506,19 @@ def myths_page(data: dict[str, pd.DataFrame]) -> None:
         "Subjective or unresolved",
     ]
 
-    with st.expander("Filter company myth entries", expanded=True):
+    with st.container(border=True):
+        st.markdown("#### Filter company myth entries")
+        st.caption("Choose a value to update the counts, charts, and table below.")
         c1, c2, c3 = st.columns(3)
-        selected_brands = c1.multiselect("Brands", brands, placeholder="All brands")
-        selected_themes = c2.multiselect("Themes", themes, placeholder="All themes")
-        selected_groups = c3.multiselect(
-            "Assessment groups", groups, placeholder="All assessment groups"
+        selected_brand = c1.selectbox("Brand", ["All brands", *brands])
+        selected_theme = c2.selectbox("Theme", ["All themes", *themes])
+        selected_group = c3.selectbox(
+            "Assessment group", ["All assessment groups", *groups]
         )
+
+    selected_brands = [] if selected_brand == "All brands" else [selected_brand]
+    selected_themes = [] if selected_theme == "All themes" else [selected_theme]
+    selected_groups = [] if selected_group == "All assessment groups" else [selected_group]
 
     filtered = filter_myths(
         myths,
@@ -522,14 +527,25 @@ def myths_page(data: dict[str, pd.DataFrame]) -> None:
         assessment_groups=selected_groups,
     )
 
+    active_filters = [
+        value
+        for value, default in (
+            (selected_brand, "All brands"),
+            (selected_theme, "All themes"),
+            (selected_group, "All assessment groups"),
+        )
+        if value != default
+    ]
+    if active_filters:
+        st.caption("Showing results for: " + " · ".join(active_filters))
+
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Visible entries", f"{len(filtered):,}")
     m2.metric("Brands represented", f"{filtered['Brand'].nunique():,}")
     m3.metric("Themes represented", f"{filtered['Theme'].nunique():,}")
-    m4.metric(
-        "Most common theme",
-        filtered["Theme"].value_counts().index[0] if not filtered.empty else "No results",
-    )
+    top_themes = filtered["Theme"].value_counts()
+    m4.metric("Top theme entries", int(top_themes.iloc[0]) if not top_themes.empty else 0)
+    m4.caption(top_themes.index[0] if not top_themes.empty else "No matching theme")
 
     st.write("")
     left, right = st.columns([0.88, 1.12])
@@ -608,11 +624,9 @@ def myths_page(data: dict[str, pd.DataFrame]) -> None:
         )
 
     section_header("Assessment of consolidated claims")
-    theme_table = data["themes"].copy()
-    if selected_themes:
-        theme_table = theme_table[theme_table["Theme"].isin(selected_themes)]
-    if selected_groups:
-        theme_table = theme_table[theme_table["Assessment group"].isin(selected_groups)]
+    theme_table = data["themes"][
+        data["themes"]["Theme ID"].isin(filtered["Theme ID"].unique())
+    ].copy()
 
     group_counts = (
         theme_table["Assessment group"]
