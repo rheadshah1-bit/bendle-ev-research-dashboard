@@ -18,14 +18,15 @@ from data import (
 )
 
 
-UGA_RED = "#BA0C2F"
-BLACK = "#111111"
-DARK_GRAY = "#4B4B4B"
-LIGHT_GRAY = "#F3F4F6"
-MID_GRAY = "#9CA3AF"
+UGA_RED = "#635BFF"
+BLACK = "#0A2540"
+DARK_GRAY = "#425466"
+LIGHT_GRAY = "#F6F9FC"
+MID_GRAY = "#8898AA"
 WHITE = "#FFFFFF"
-GOLD = "#C69214"
-BLUE = "#2D6A9F"
+GOLD = "#F5B544"
+BLUE = "#00A6E8"
+PINK = "#FF80B5"
 
 PLOTLY_CONFIG = {
     "displaylogo": False,
@@ -47,101 +48,297 @@ def apply_styles() -> None:
         f"""
         <style>
         :root {{
-            --uga-red: {UGA_RED};
+            --primary: {UGA_RED};
             --ink: {BLACK};
             --muted: {DARK_GRAY};
             --surface: {LIGHT_GRAY};
+            --line: #E6EBF1;
+            --cyan: #00D4FF;
+            --pink: {PINK};
         }}
-        .stApp {{ background: #FFFFFF; color: var(--ink); }}
+        html, body, [class*="css"] {{
+            font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }}
+        .stApp {{
+            background:
+                radial-gradient(circle at 88% 4%, rgba(0, 212, 255, 0.10), transparent 24rem),
+                radial-gradient(circle at 52% -8%, rgba(99, 91, 255, 0.10), transparent 29rem),
+                #F6F9FC;
+            color: var(--ink);
+        }}
+        [data-testid="stHeader"] {{ background: transparent; }}
+        .block-container {{
+            max-width: 1280px;
+            padding-top: 2.1rem;
+            padding-bottom: 4rem;
+        }}
         [data-testid="stSidebar"] {{
-            background: #111111;
-            border-right: 4px solid var(--uga-red);
+            background: rgba(255,255,255,0.96);
+            border-right: 1px solid var(--line);
+            box-shadow: 16px 0 50px rgba(50, 50, 93, 0.045);
         }}
-        [data-testid="stSidebar"] * {{ color: #FFFFFF; }}
-        [data-testid="stSidebar"] label {{ color: #FFFFFF !important; }}
+        [data-testid="stSidebar"] * {{ color: var(--ink); }}
+        [data-testid="stSidebar"] label {{ color: var(--ink) !important; }}
         [data-testid="stSidebar"] [role="radiogroup"] label {{
-            padding: 0.35rem 0;
+            padding: 0.62rem 0.72rem;
+            border-radius: 10px;
+            margin: 0.08rem 0;
+            transition: all 150ms ease;
         }}
-        h1, h2, h3 {{ color: var(--ink); letter-spacing: -0.02em; }}
-        h1 {{ font-size: 2.35rem !important; }}
+        [data-testid="stSidebar"] [role="radiogroup"] label:hover {{
+            background: #F2F4FF;
+            transform: translateX(2px);
+        }}
+        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
+            background: linear-gradient(135deg, rgba(99,91,255,0.13), rgba(0,212,255,0.10));
+            box-shadow: inset 3px 0 0 var(--primary);
+            font-weight: 700;
+        }}
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{ color: var(--muted); }}
+        h1, h2, h3 {{ color: var(--ink); letter-spacing: -0.035em; }}
+        h1 {{ font-size: 2.65rem !important; line-height: 1.08 !important; }}
+        h2 {{ font-size: 1.65rem !important; }}
         .eyebrow {{
-            color: var(--uga-red);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.11em;
+            color: var(--primary);
+            font-size: 0.74rem;
+            font-weight: 750;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.45rem;
         }}
         .page-subtitle {{
             color: var(--muted);
-            font-size: 1.05rem;
+            font-size: 1.08rem;
+            line-height: 1.65;
             max-width: 900px;
             margin-top: -0.55rem;
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.75rem;
         }}
         .hero {{
-            border-radius: 16px;
-            padding: 2.1rem 2.2rem;
-            background: linear-gradient(120deg, #111111 0%, #282828 67%, #4D0716 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 3.45rem 3.3rem;
+            background: linear-gradient(145deg, #0A2540 0%, #183B67 58%, #352A75 100%);
             color: #FFFFFF;
-            margin-bottom: 1.3rem;
-            border-bottom: 5px solid var(--uga-red);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 32px 80px rgba(10,37,64,0.22);
         }}
-        .hero h1 {{ color: #FFFFFF; margin: 0.3rem 0 0.45rem 0; }}
-        .hero p {{ color: #E5E7EB; font-size: 1.05rem; max-width: 880px; margin: 0; }}
-        .hero .eyebrow {{ color: #F8A9BB; }}
+        .hero::before {{
+            content: "";
+            position: absolute;
+            width: 560px;
+            height: 560px;
+            right: -170px;
+            top: -330px;
+            border-radius: 44%;
+            transform: rotate(28deg);
+            background: linear-gradient(125deg, #00D4FF 4%, #635BFF 46%, #FF80B5 72%, #FFB86C 100%);
+            filter: saturate(115%);
+            opacity: 0.95;
+        }}
+        .hero::after {{
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 260px;
+            right: 18%;
+            bottom: -235px;
+            border-radius: 50%;
+            background: #00D4FF;
+            filter: blur(75px);
+            opacity: 0.28;
+        }}
+        .hero-grid {{
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+            gap: 3rem;
+            align-items: center;
+        }}
+        .hero-kicker {{
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #C4F1FF;
+            font-size: 0.78rem;
+            font-weight: 750;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }}
+        .hero-kicker::before {{
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: linear-gradient(90deg, #00D4FF, #FF80B5);
+        }}
+        .hero h1 {{
+            color: #FFFFFF;
+            margin: 0 0 1rem 0;
+            font-size: clamp(2.25rem, 4vw, 4rem) !important;
+            line-height: 1.02 !important;
+            max-width: 760px;
+        }}
+        .hero h1 span {{
+            background: linear-gradient(90deg, #FFFFFF 0%, #AEEFFF 50%, #E1D7FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }}
+        .hero p {{
+            color: #D7E3F0;
+            font-size: 1.08rem;
+            line-height: 1.65;
+            max-width: 690px;
+            margin: 0;
+        }}
+        .hero-meta {{ display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.35rem; }}
+        .hero-meta span {{
+            padding: 0.45rem 0.72rem;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            border-radius: 999px;
+            color: #EAF4FF;
+            font-size: 0.79rem;
+            backdrop-filter: blur(8px);
+        }}
+        .hero-panel {{
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.24);
+            border-radius: 18px;
+            padding: 1rem;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+        }}
+        .hero-panel-head {{
+            color: #C8D8EA;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.15rem 0.15rem 0.75rem;
+        }}
+        .hero-panel-row {{
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.8rem 0.85rem;
+            background: rgba(255,255,255,0.92);
+            border-radius: 11px;
+            margin-top: 0.5rem;
+            color: var(--ink);
+        }}
+        .hero-panel-row span {{ color: var(--muted); font-size: 0.78rem; }}
+        .hero-panel-row strong {{ color: var(--ink); font-size: 0.95rem; }}
         [data-testid="stMetric"] {{
             background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-top: 4px solid var(--uga-red);
-            border-radius: 10px;
-            padding: 1rem 1.05rem;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            border: 1px solid rgba(14, 47, 75, 0.08);
+            border-radius: 14px;
+            padding: 1.05rem 1.15rem;
+            box-shadow: 0 8px 28px rgba(50,50,93,0.075);
+            transition: transform 160ms ease, box-shadow 160ms ease;
         }}
-        [data-testid="stMetricLabel"] {{ color: var(--muted); font-weight: 650; }}
-        [data-testid="stMetricValue"] {{ color: var(--ink); }}
+        [data-testid="stMetric"]:hover {{
+            transform: translateY(-2px);
+            box-shadow: 0 14px 38px rgba(50,50,93,0.11);
+        }}
+        [data-testid="stMetricLabel"] {{ color: var(--muted); font-weight: 650; font-size: 0.82rem; }}
+        [data-testid="stMetricValue"] {{ color: var(--ink); letter-spacing: -0.04em; }}
         .insight-card {{
-            border: 1px solid #E5E7EB;
-            border-left: 5px solid var(--uga-red);
-            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(14, 47, 75, 0.08);
+            border-radius: 16px;
             background: #FFFFFF;
-            padding: 1.05rem 1.1rem;
-            min-height: 150px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+            padding: 1.3rem 1.35rem;
+            min-height: 166px;
+            box-shadow: 0 10px 32px rgba(50,50,93,0.065);
         }}
-        .insight-card h4 {{ margin: 0 0 0.45rem 0; color: var(--ink); font-size: 1.02rem; }}
-        .insight-card p {{ margin: 0; color: var(--muted); line-height: 1.48; }}
+        .insight-card::before {{
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan), var(--pink));
+        }}
+        .insight-card h4 {{ margin: 0.2rem 0 0.6rem 0; color: var(--ink); font-size: 1.02rem; }}
+        .insight-card p {{ margin: 0; color: var(--muted); line-height: 1.58; }}
         .method-note {{
-            background: #F9FAFB;
-            border: 1px solid #E5E7EB;
-            border-radius: 10px;
-            padding: 0.9rem 1rem;
+            background: linear-gradient(135deg, #F2F4FF, #EFFBFF);
+            border: 1px solid #DDE4FF;
+            border-radius: 13px;
+            padding: 1rem 1.1rem;
             color: var(--muted);
             font-size: 0.92rem;
         }}
         .section-rule {{
-            height: 4px;
-            width: 54px;
-            background: var(--uga-red);
+            height: 3px;
+            width: 72px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan));
             margin: 0.15rem 0 1rem 0;
-            border-radius: 2px;
+            border-radius: 999px;
         }}
-        .sidebar-brand {{ padding: 0.65rem 0 1.1rem 0; }}
+        .sidebar-brand {{ padding: 0.7rem 0.35rem 1.25rem 0.35rem; }}
         .sidebar-brand .mark {{
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--uga-red);
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), #8A5CFF 52%, var(--cyan));
+            color: #FFFFFF !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 1.2rem;
-            margin-bottom: 0.65rem;
+            font-size: 1rem;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 10px 24px rgba(99,91,255,0.28);
         }}
-        .sidebar-brand h3 {{ color: #FFFFFF; margin: 0; font-size: 1.1rem; }}
-        .sidebar-brand p {{ color: #BFC3C9; margin: 0.2rem 0 0 0; font-size: 0.83rem; }}
-        div[data-testid="stDataFrame"] {{ border: 1px solid #E5E7EB; border-radius: 8px; }}
+        .sidebar-brand h3 {{ color: var(--ink); margin: 0; font-size: 1.08rem; }}
+        .sidebar-brand p {{ color: var(--muted); margin: 0.25rem 0 0 0; font-size: 0.81rem; line-height: 1.45; }}
+        [data-testid="stPlotlyChart"] {{
+            background: rgba(255,255,255,0.96);
+            border: 1px solid rgba(14, 47, 75, 0.08);
+            border-radius: 16px;
+            padding: 0.45rem;
+            box-shadow: 0 10px 32px rgba(50,50,93,0.065);
+        }}
+        div[data-testid="stDataFrame"] {{
+            border: 1px solid rgba(14, 47, 75, 0.09);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 26px rgba(50,50,93,0.055);
+        }}
+        [data-testid="stExpander"] {{
+            background: rgba(255,255,255,0.9);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 6px 22px rgba(50,50,93,0.04);
+        }}
+        .stButton > button, .stDownloadButton > button {{
+            border: 0;
+            border-radius: 999px;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--primary), #7A73FF);
+            font-weight: 700;
+            padding: 0.62rem 1.1rem;
+            box-shadow: 0 8px 20px rgba(99,91,255,0.22);
+            transition: transform 150ms ease, box-shadow 150ms ease;
+        }}
+        .stButton > button:hover, .stDownloadButton > button:hover {{
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 28px rgba(99,91,255,0.30);
+        }}
+        [data-testid="stAlert"] {{ border-radius: 13px; border-width: 1px; }}
+        hr {{ border-color: var(--line) !important; }}
+        @media (max-width: 900px) {{
+            .hero {{ padding: 2.3rem 1.5rem; }}
+            .hero-grid {{ grid-template-columns: 1fr; gap: 1.7rem; }}
+            .hero-panel {{ max-width: 440px; }}
+            .block-container {{ padding-top: 1.2rem; }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -178,24 +375,41 @@ def style_figure(fig: go.Figure, height: int = 430) -> go.Figure:
         template="plotly_white",
         height=height,
         margin=dict(l=20, r=18, t=55, b=25),
-        font=dict(family="Arial, sans-serif", color=BLACK, size=13),
-        title_font=dict(size=18, color=BLACK),
+        font=dict(family="Inter, Arial, sans-serif", color=BLACK, size=13),
+        title_font=dict(size=18, color=BLACK, family="Inter, Arial, sans-serif"),
         legend_title_text="",
         hoverlabel=dict(bgcolor=WHITE, font_color=BLACK),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
     )
-    fig.update_xaxes(showgrid=False, linecolor="#D1D5DB")
-    fig.update_yaxes(gridcolor="#E5E7EB", zerolinecolor="#D1D5DB")
+    fig.update_xaxes(showgrid=False, linecolor="#D8E0EA")
+    fig.update_yaxes(gridcolor="#E9EEF5", zerolinecolor="#D8E0EA")
     return fig
 
 
 def overview_page(data: dict[str, pd.DataFrame]) -> None:
     stats = headline_stats(data)
     st.markdown(
-        """
+        f"""
         <div class="hero">
-            <div class="eyebrow">Bendle Research</div>
-            <h1>Ford electric vehicle research</h1>
-            <p>Explore how automotive brands address EV misconceptions, how Ford's electrified portfolio has developed, and how the company's public targets have changed over time.</p>
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-kicker">Bendle Research intelligence</div>
+                    <h1>Electric vehicle research, <span>connected in one view.</span></h1>
+                    <p>Explore how automotive brands address EV misconceptions, how Ford's electrified portfolio has developed, and how public targets have changed over time.</p>
+                    <div class="hero-meta">
+                        <span>Company messaging</span>
+                        <span>Historical performance</span>
+                        <span>Strategic commitments</span>
+                    </div>
+                </div>
+                <div class="hero-panel">
+                    <div class="hero-panel-head">Research snapshot</div>
+                    <div class="hero-panel-row"><span>Automotive brands</span><strong>{stats['brands']:,}</strong></div>
+                    <div class="hero-panel-row"><span>Myth entries</span><strong>{stats['myth_entries']:,}</strong></div>
+                    <div class="hero-panel-row"><span>2025 electrified share</span><strong>{stats['retail_share_2025']:.1%}</strong></div>
+                </div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
