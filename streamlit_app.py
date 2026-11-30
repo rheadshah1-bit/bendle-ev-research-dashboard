@@ -964,10 +964,6 @@ def methods_page(data: dict[str, pd.DataFrame]) -> None:
             "Coding",
             "Claims and responses are paraphrases, not verbatim quotations. Each company entry has one primary theme, and multiple entries can share a theme.",
         ),
-        (
-            "AI assessment",
-            "The assessment is a source-assisted ChatGPT synthesis created October 24, 2026. It is not manufacturer language and is not a multi-model experiment.",
-        ),
     ]
     for title, body in method_rows:
         with st.expander(title, expanded=title == "Scope"):
